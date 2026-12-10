@@ -1,6 +1,4 @@
-"use client";
-
-import { useState } from "react";
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 
 const projects = [
@@ -57,62 +55,50 @@ const projects = [
 ];
 
 function ProjectRow({ p }: { p: (typeof projects)[number] }) {
-  const [hover, setHover] = useState(false);
-
   return (
-    <li
-      className="group relative reveal"
-      onMouseEnter={() => setHover(true)}
-      onMouseLeave={() => setHover(false)}
-    >
+    <li className="group relative reveal">
       <a
         href={p.link}
         target="_blank"
         rel="noopener noreferrer"
-        className="grid grid-cols-12 items-center gap-6 py-8 md:py-10 transition-colors duration-500 hover:text-primary-foreground relative overflow-hidden"
+        className="relative grid grid-cols-12 items-center gap-x-6 gap-y-5 overflow-hidden py-8 transition-colors duration-500 hover:text-primary-foreground md:px-4"
       >
         {/* Red slide-in bg */}
         <span className="absolute inset-0 -z-20 origin-bottom scale-y-0 bg-primary transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:origin-top group-hover:scale-y-100" />
 
-        {/* Half-covering low-opacity project image on hover */}
-        <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 overflow-hidden pointer-events-none -z-10 opacity-0 group-hover:opacity-20 transition-opacity duration-700">
-          <img
+        <span className="col-span-2 font-display text-xl text-primary transition-colors duration-500 group-hover:text-primary-foreground md:col-span-1">
+          {p.n}
+        </span>
+        <h3 className="col-span-10 font-display text-3xl tracking-tight md:hidden">{p.title}</h3>
+
+        <div className="relative col-span-12 aspect-video overflow-hidden rounded-lg border border-border md:order-last md:col-span-4">
+          <Image
             src={p.image}
-            alt=""
-            className="w-full h-full object-cover object-left-top translate-x-8 group-hover:translate-x-0 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
-            style={{
-              maskImage: "linear-gradient(to right, transparent, black 35%)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, black 35%)",
-            }}
+            alt={`${p.title} preview`}
+            fill
+            sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw"
+            className="object-cover object-left-top"
           />
         </div>
 
-        <span className="col-span-2 md:col-span-1 font-display text-xl text-primary group-hover:text-primary-foreground/70 transition-colors duration-500">
-          {p.n}
-        </span>
-        <div className="col-span-10 md:col-span-6">
-          <h3 className="font-display text-3xl md:text-5xl tracking-tight">
-            {p.title}
-          </h3>
-          <p className="mt-2 hidden text-sm text-foreground/60 group-hover:text-primary-foreground/80 md:block transition-colors duration-500">
+        <div className="col-span-12 md:col-span-7">
+          <h3 className="hidden font-display text-4xl tracking-tight md:block lg:text-5xl">{p.title}</h3>
+          <p className="text-base text-foreground/80 transition-colors duration-500 group-hover:text-primary-foreground md:mt-3 md:max-w-xl">
             {p.desc}
           </p>
-        </div>
-        <div className="col-span-8 md:col-span-3 flex flex-wrap gap-2 items-center">
-          {p.stack.slice(0, 3).map((s) => (
-            <span
-              key={s}
-              className="rounded-full border border-current/30 px-3 py-1 text-xs opacity-70"
-            >
-              {s}
-            </span>
-          ))}
-        </div>
-        <div className="col-span-4 md:col-span-2 flex items-center justify-end gap-3">
-          <span className="text-sm opacity-70">{p.year}</span>
-          <ArrowUpRight
-            className={`h-6 w-6 transition-transform duration-500 ${hover ? "rotate-45" : ""}`}
-          />
+          <div className="mt-5 flex items-center justify-between gap-4">
+            <div className="flex flex-wrap gap-2">
+              {p.stack.slice(0, 3).map((s) => (
+                <span key={s} className="rounded-full border border-current/30 px-3 py-1 text-xs">
+                  {s}
+                </span>
+              ))}
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="text-sm">{p.year}</span>
+              <ArrowUpRight className="h-6 w-6 transition-transform duration-500 group-hover:rotate-45" />
+            </div>
+          </div>
         </div>
       </a>
     </li>
@@ -121,8 +107,8 @@ function ProjectRow({ p }: { p: (typeof projects)[number] }) {
 
 export default function Projects() {
   return (
-    <section id="work" className="border-t border-border bg-card/40">
-      <div className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-40">
+    <section id="work" className="scroll-mt-16 md:scroll-mt-0 border-t border-border bg-card/40">
+      <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-40">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-primary reveal">02 — Selected work</p>
@@ -136,7 +122,7 @@ export default function Projects() {
           </p>
         </div>
 
-        <ul className="mt-20 divide-y divide-border border-y border-border">
+        <ul className="mt-12 md:mt-20 divide-y divide-border border-y border-border">
           {projects.map((p) => (
             <ProjectRow key={p.n} p={p} />
           ))}

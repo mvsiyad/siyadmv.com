@@ -165,17 +165,17 @@ const skills: Record<string, string[]> = {
 
 export default function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-40">
+    <section id="skills" className="scroll-mt-16 md:scroll-mt-0 mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-40">
       <p className="text-xs uppercase tracking-[0.3em] text-primary reveal">03 — Toolbox</p>
       <h2 className="mt-6 max-w-3xl font-display text-5xl leading-[0.95] md:text-7xl reveal">
         Tools I reach for, daily.
       </h2>
 
-      <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 grid grid-cols-2 gap-3 md:mt-16 md:gap-6 lg:grid-cols-4">
         {Object.entries(skills).map(([group, items]) => (
           <div
             key={group}
-            className="reveal relative rounded-2xl border border-border/80 bg-card/75 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-[0_20px_50px_-20px_rgba(230,63,46,0.25)]"
+            className="reveal relative rounded-2xl border border-border/80 bg-card/75 p-4 backdrop-blur-sm md:p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl dark:hover:shadow-[0_20px_50px_-20px_rgba(230,63,46,0.25)]"
           >
             <GlowingEffect
               spread={45}
@@ -186,14 +186,14 @@ export default function Skills() {
               borderWidth={2}
             />
             <div className="relative z-10 flex flex-col h-full">
-              <h3 className="font-display text-2xl text-primary">{group}</h3>
+              <h3 className="font-display text-xl text-primary md:text-2xl">{group}</h3>
               <ul className="mt-6 space-y-3.5 text-foreground/80">
                 {items.map((s) => {
                   const IconComponent = skillIcons[s];
                   return (
                     <li
                       key={s}
-                      className="group/item flex items-center gap-3.5 text-sm font-medium transition-colors duration-200 hover:text-foreground"
+                      className="group/item flex items-center gap-2 text-sm md:gap-3.5 font-medium transition-colors duration-200 hover:text-foreground"
                     >
                       {IconComponent ? (
                         <span className="transition-transform duration-200 group-hover/item:scale-110">
