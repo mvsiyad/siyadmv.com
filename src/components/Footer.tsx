@@ -21,12 +21,12 @@ export default function Footer() {
         <span className="flex flex-wrap items-center gap-4">
           <span>Next.js · TypeScript · Tailwind</span>
           <span className="opacity-30 hidden sm:inline">|</span>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center">
             <a
               href="https://github.com/mvsiyad"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-primary transition-colors duration-300"
+              className="grid h-11 w-11 place-items-center hover:text-primary transition-colors duration-300"
               aria-label="GitHub"
             >
               <GithubIcon />
@@ -35,7 +35,7 @@ export default function Footer() {
               href="https://linkedin.com/in/siyad-mv"
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-primary transition-colors duration-300"
+              className="grid h-11 w-11 place-items-center hover:text-primary transition-colors duration-300"
               aria-label="LinkedIn"
             >
               <LinkedinIcon />

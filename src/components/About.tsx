@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-40">
+    <section id="about" className="scroll-mt-16 md:scroll-mt-0 mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-40">
       <div className="grid gap-12 md:grid-cols-12">
         <div className="md:col-span-4">
           <div className="sticky top-32">

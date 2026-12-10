@@ -21,9 +21,9 @@ export default function Hero() {
     : ["#A90E02", "#D9381E", "#F59E0B"];
 
   return (
-    <section id="home" className="relative pt-32 md:pt-40 overflow-hidden">
+    <section id="home" className="relative pt-32 md:pt-40 short:pt-24 overflow-hidden">
       {/* Interactive WebGL Fluid Simulation */}
-      <div className="pointer-events-none absolute inset-0 -z-0 opacity-80 dark:opacity-90 overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 -z-0 opacity-80 dark:opacity-90 overflow-hidden mask-b-from-60%">
         <GhostEther
           colors={fluidColors}
           mouseForce={24}
@@ -54,7 +54,7 @@ export default function Hero() {
           <span>Portfolio · 2026</span>
         </div>
 
-        <h1 className="mt-8 font-display text-[13vw] leading-[0.92] tracking-tight md:text-[9.5vw] lg:text-[8.5rem] reveal">
+        <h1 className="mt-8 short:mt-5 font-display text-[13vw] leading-[0.92] tracking-tight md:text-[9.5vw] lg:text-[8.5rem] short:text-[min(9.5vw,6.5rem)] reveal">
           <span className="block">Mohammed</span>
           <span className="block">
             Siyad <span className="text-outline">MV</span>
@@ -62,7 +62,7 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div className="mt-10 grid gap-8 md:grid-cols-12 md:items-end">
+        <div className="mt-10 short:mt-6 grid gap-8 md:grid-cols-12 md:items-end">
           <p className="md:col-span-6 md:col-start-1 text-lg leading-relaxed text-foreground/80 reveal">
             Full stack developer specialising in the{" "}
             <span className="font-semibold text-primary">MERN</span> stack. I build fast,
@@ -82,7 +82,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-wrap items-center gap-4 reveal">
+        <div className="mt-16 short:mt-8 flex flex-wrap items-center gap-4 reveal">
           <a
             href="#work"
             className="magnetic-btn inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground"
@@ -104,9 +104,8 @@ export default function Hero() {
           </a>
         </div>
 
-        <div className="mt-24 flex items-center justify-between border-t border-border pt-6 text-xs uppercase tracking-widest text-foreground/50 reveal">
+        <div className="mt-16 short:mt-10 flex items-center justify-between border-t border-border pt-6 text-xs uppercase tracking-widest text-foreground/70 reveal">
           <span>Scroll to explore</span>
-          <span>01 / 06</span>
         </div>
       </div>
     </section>

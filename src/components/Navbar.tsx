@@ -5,8 +5,8 @@ import { useTheme } from "next-themes";
 import { ArrowUpRight, Sun, Moon } from "lucide-react";
 
 const navLinks = [
-  ["Work", "#work"],
   ["About", "#about"],
+  ["Work", "#work"],
   ["Skills", "#skills"],
   ["Experience", "#experience"],
   ["Contact", "#contact"],
@@ -18,6 +18,7 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [activeHref, setActiveHref] = useState("");
 
   useEffect(() => {
     setMounted(true);
@@ -50,6 +51,38 @@ export default function Navbar() {
     };
   }, []);
 
+  // Highlight the section crossing the middle of the screen
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const href = `#${entry.target.id}`;
+          setActiveHref((current) =>
+            entry.isIntersecting ? href : current === href ? "" : current
+          );
+        });
+      },
+      { rootMargin: "-45% 0px -54% 0px" }
+    );
+    navLinks.forEach(([, href]) => {
+      const section = document.querySelector(href);
+      if (section) observer.observe(section);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  // Close menu on Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      document.getElementById("hamburger-btn")?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   // Close menu on outside click
   useEffect(() => {
     if (!menuOpen) return;
@@ -77,9 +110,9 @@ export default function Navbar() {
     <>
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-          visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4 pointer-events-none"
+          visible ? "opacity-100 translate-y-0" : "invisible opacity-0 -translate-y-4 pointer-events-none"
         } ${
-          scrolled || menuOpen ? "backdrop-blur-md bg-background/70 border-b border-border" : ""
+          scrolled || menuOpen ? "backdrop-blur-md bg-background/95 border-b border-border" : ""
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5 md:px-10">
@@ -96,7 +129,8 @@ export default function Navbar() {
           {/* Desktop nav */}
           <nav className="hidden items-center gap-8 text-sm md:flex">
             {navLinks.map(([label, href]) => (
-              <a key={href} href={href} className="underline-sweep text-foreground/80 hover:text-foreground">
+              <a key={href} href={href} aria-current={activeHref === href ? "true" : undefined}
+                className="underline-sweep text-foreground/80 hover:text-foreground aria-[current]:font-medium aria-[current]:text-primary">
                 {label}
               </a>
             ))}
@@ -115,7 +149,7 @@ export default function Navbar() {
             <button
               onClick={() => setTheme(dark ? "light" : "dark")}
               aria-label="Toggle theme"
-              className="group relative grid h-10 w-10 place-items-center overflow-hidden rounded-full border border-primary/40 text-primary transition-all duration-500 hover:border-primary hover:bg-primary hover:text-primary-foreground cursor-pointer"
+              className="group relative grid h-11 w-11 place-items-center overflow-hidden rounded-full border border-primary/40 text-primary transition-all duration-500 hover:border-primary hover:bg-primary hover:text-primary-foreground cursor-pointer"
             >
               <Sun
                 className={`absolute h-4 w-4 transition-all duration-500 ${dark ? "-translate-y-6 rotate-90 opacity-0" : "translate-y-0 rotate-0 opacity-100"}`}
@@ -131,7 +165,8 @@ export default function Navbar() {
               onClick={() => setMenuOpen((v) => !v)}
               aria-label={menuOpen ? "Close menu" : "Open menu"}
               aria-expanded={menuOpen}
-              className="md:hidden relative grid h-10 w-10 place-items-center rounded-full border border-primary/40 text-primary transition-all duration-300 hover:border-primary hover:bg-primary/10 cursor-pointer"
+              aria-controls="mobile-menu"
+              className="md:hidden relative grid h-11 w-11 place-items-center rounded-full border border-primary/40 text-primary transition-all duration-300 hover:border-primary hover:bg-primary/10 cursor-pointer"
             >
               {/* Animated bars → X */}
               <span className="flex flex-col gap-[5px] w-4">
@@ -161,8 +196,8 @@ export default function Navbar() {
         id="mobile-menu"
         className={`fixed inset-x-0 top-0 z-40 md:hidden transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           menuOpen
-            ? "translate-y-0 opacity-100 pointer-events-auto"
-            : "-translate-y-4 opacity-0 pointer-events-none"
+            ? "visible translate-y-0 opacity-100 pointer-events-auto"
+            : "invisible -translate-y-4 opacity-0 pointer-events-none"
         }`}
         style={{ paddingTop: "72px" }}
       >

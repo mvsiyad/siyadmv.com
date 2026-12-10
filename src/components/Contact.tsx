@@ -2,6 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Mail, User, MessageSquare, ArrowRight, Check } from "lucide-react";
+import type { ContactResponse } from "@/lib/contact-schema";
+import { CONTACT_EMAIL } from "@/lib/site";
+
+const SEND_FAILED = "Your message couldn't be sent.";
 
 const GithubIcon = ({ className }: { className?: string }) => (
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
@@ -22,6 +26,7 @@ export default function Contact() {
   const [time, setTime] = useState("");
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
   const [focusedInput, setFocusedInput] = useState<string | null>(null);
   const [rotate, setRotate] = useState({ x: 0, y: 0 });
   const [isHovered, setIsHovered] = useState(false);
@@ -57,21 +62,34 @@ export default function Contact() {
     setIsHovered(false);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
+    const website = new FormData(e.currentTarget).get("website");
     setStatus("sending");
-    // Simulate API call
-    setTimeout(() => {
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...formData, website }),
+      });
+      const result: ContactResponse = await response.json();
+      if (!response.ok || !result.success) {
+        setErrorMessage(result.error ?? SEND_FAILED);
+        setStatus("error");
+        return;
+      }
       setStatus("success");
       setFormData({ name: "", email: "", message: "" });
-    }, 1500);
+    } catch {
+      setErrorMessage(SEND_FAILED);
+      setStatus("error");
+    }
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-primary text-primary-foreground">
+    <section id="contact" className="relative scroll-mt-20 overflow-hidden bg-primary text-primary-foreground">
       <div className="mx-auto max-w-7xl px-6 pt-12 pb-14 md:pt-16 md:pb-20 md:px-10">
-        <p className="text-xs uppercase tracking-[0.3em] opacity-70 reveal">05 — Contact</p>
+        <p className="text-xs uppercase tracking-[0.3em] opacity-90 reveal">05 — Contact</p>
         <h2 className="mt-3 font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight reveal">
           Let&apos;s build
           <br />
@@ -83,24 +101,24 @@ export default function Contact() {
           <div className="lg:col-span-5 flex flex-col justify-between gap-8">
             <div>
               <a
-                href="mailto:mohdsiyadmv@gmail.com"
-                className="group inline-flex items-center gap-3 font-display text-2xl sm:text-3xl md:text-4xl leading-tight underline-sweep break-all sm:break-normal"
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="group inline-flex items-center gap-3 font-display text-[clamp(1rem,5.2vw,1.5rem)] sm:text-3xl md:text-4xl leading-tight underline-sweep"
               >
-                mohdsiyadmv@gmail.com
+                {CONTACT_EMAIL}
                 <ArrowUpRight className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 transition-transform duration-500 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
               <div className="mt-5 flex flex-wrap gap-2.5">
                 {[
                   { icon: GithubIcon, label: "GitHub", href: "https://github.com/mvsiyad" },
                   { icon: LinkedinIcon, label: "LinkedIn", href: "https://linkedin.com/in/siyad-mv" },
-                  { icon: Mail, label: "Email", href: "mailto:mohdsiyadmv@gmail.com" },
+                  { icon: Mail, label: "Email", href: `mailto:${CONTACT_EMAIL}` },
                 ].map((s) => (
                   <a
                     key={s.label}
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 rounded-full border border-primary-foreground/30 px-4 py-2 text-xs sm:text-sm transition-all duration-300 hover:bg-primary-foreground hover:text-primary cursor-pointer"
+                    className="group inline-flex min-h-11 items-center gap-2 rounded-full border border-primary-foreground/30 px-4 py-2 text-xs sm:text-sm transition-all duration-300 hover:bg-primary-foreground hover:text-primary cursor-pointer"
                   >
                     <s.icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                     {s.label}
@@ -111,22 +129,22 @@ export default function Contact() {
 
             <dl className="grid grid-cols-2 gap-5 sm:gap-6 text-sm border-t border-primary-foreground/20 pt-6">
               <div>
-                <dt className="opacity-60 uppercase tracking-widest text-xs">Local time</dt>
+                <dt className="opacity-90 uppercase tracking-widest text-xs">Local time</dt>
                 <dd className="mt-1.5 font-display text-xl sm:text-2xl">{time || "—"} IST</dd>
               </div>
               <div>
-                <dt className="opacity-60 uppercase tracking-widest text-xs">Response</dt>
+                <dt className="opacity-90 uppercase tracking-widest text-xs">Response</dt>
                 <dd className="mt-1.5 font-display text-xl sm:text-2xl">≤ 24 hrs</dd>
               </div>
               <div>
-                <dt className="opacity-60 uppercase tracking-widest text-xs">Status</dt>
+                <dt className="opacity-90 uppercase tracking-widest text-xs">Status</dt>
                 <dd className="mt-1.5 flex items-center gap-2 font-display text-xl sm:text-2xl">
                   <span className="inline-block h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse" />
                   Available
                 </dd>
               </div>
               <div>
-                <dt className="opacity-60 uppercase tracking-widest text-xs">Based in</dt>
+                <dt className="opacity-90 uppercase tracking-widest text-xs">Based in</dt>
                 <dd className="mt-1.5 font-display text-xl sm:text-2xl">India</dd>
               </div>
             </dl>
@@ -201,7 +219,7 @@ export default function Contact() {
                 />
 
                 {status === "success" ? (
-                  <div className="relative z-10 h-full flex flex-col justify-center items-center text-center py-10">
+                  <div role="status" className="relative z-10 h-full flex flex-col justify-center items-center text-center py-10">
                     <span className="grid h-14 w-14 place-items-center rounded-full bg-primary-foreground text-primary text-2xl font-bold animate-bounce shadow-lg">
                       <Check className="h-7 w-7 stroke-[3]" />
                     </span>
@@ -218,9 +236,12 @@ export default function Contact() {
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="relative z-10 space-y-4 sm:space-y-5">
+                    {/* Honeypot: hidden from people, filled in by bots */}
+                    <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+
                     {/* Name input */}
                     <div className="space-y-1.5">
-                      <label htmlFor="name" className="block text-xs uppercase tracking-widest text-primary-foreground/75 font-medium">
+                      <label htmlFor="name" className="block text-xs uppercase tracking-widest text-primary-foreground/90 font-medium">
                         Your Name
                       </label>
                       <div className="relative group/input">
@@ -232,6 +253,9 @@ export default function Contact() {
                           <input
                             type="text"
                             id="name"
+                            name="name"
+                            autoComplete="name"
+                            maxLength={100}
                             required
                             value={formData.name}
                             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -239,7 +263,7 @@ export default function Contact() {
                             onBlur={() => setFocusedInput(null)}
                             placeholder="John Doe"
                             disabled={status === "sending"}
-                            className="w-full bg-transparent pl-10 pr-4 py-3 text-sm sm:text-base text-primary-foreground placeholder:text-primary-foreground/35 outline-none disabled:opacity-50"
+                            className="w-full bg-transparent pl-10 pr-4 py-3 text-base text-primary-foreground placeholder:text-primary-foreground/70 outline-none disabled:opacity-50"
                           />
                         </div>
                       </div>
@@ -247,7 +271,7 @@ export default function Contact() {
 
                     {/* Email input */}
                     <div className="space-y-1.5">
-                      <label htmlFor="email" className="block text-xs uppercase tracking-widest text-primary-foreground/75 font-medium">
+                      <label htmlFor="email" className="block text-xs uppercase tracking-widest text-primary-foreground/90 font-medium">
                         Email Address
                       </label>
                       <div className="relative group/input">
@@ -258,6 +282,9 @@ export default function Contact() {
                           <input
                             type="email"
                             id="email"
+                            name="email"
+                            autoComplete="email"
+                            maxLength={254}
                             required
                             value={formData.email}
                             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -265,7 +292,7 @@ export default function Contact() {
                             onBlur={() => setFocusedInput(null)}
                             placeholder="john@example.com"
                             disabled={status === "sending"}
-                            className="w-full bg-transparent pl-10 pr-4 py-3 text-sm sm:text-base text-primary-foreground placeholder:text-primary-foreground/35 outline-none disabled:opacity-50"
+                            className="w-full bg-transparent pl-10 pr-4 py-3 text-base text-primary-foreground placeholder:text-primary-foreground/70 outline-none disabled:opacity-50"
                           />
                         </div>
                       </div>
@@ -273,7 +300,7 @@ export default function Contact() {
 
                     {/* Message textarea */}
                     <div className="space-y-1.5">
-                      <label htmlFor="message" className="block text-xs uppercase tracking-widest text-primary-foreground/75 font-medium">
+                      <label htmlFor="message" className="block text-xs uppercase tracking-widest text-primary-foreground/90 font-medium">
                         Message
                       </label>
                       <div className="relative group/input">
@@ -283,6 +310,8 @@ export default function Contact() {
                           <MessageSquare className={`absolute left-3.5 top-3.5 w-4 h-4 transition-all duration-300 ${focusedInput === "message" ? "text-primary-foreground" : "text-primary-foreground/40"}`} />
                           <textarea
                             id="message"
+                            name="message"
+                            maxLength={5000}
                             required
                             rows={3}
                             value={formData.message}
@@ -291,11 +320,18 @@ export default function Contact() {
                             onBlur={() => setFocusedInput(null)}
                             placeholder="Hey, let's talk about building..."
                             disabled={status === "sending"}
-                            className="w-full bg-transparent pl-10 pr-4 py-3 text-sm sm:text-base text-primary-foreground placeholder:text-primary-foreground/35 outline-none resize-none disabled:opacity-50"
+                            className="w-full bg-transparent pl-10 pr-4 py-3 text-base text-primary-foreground placeholder:text-primary-foreground/70 outline-none resize-none disabled:opacity-50"
                           />
                         </div>
                       </div>
                     </div>
+
+                    {status === "error" && (
+                      <p role="alert" className="rounded-xl border border-primary-foreground/40 bg-black/30 px-4 py-3 text-sm">
+                        {errorMessage} You can email me at{" "}
+                        <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-4">{CONTACT_EMAIL}</a>.
+                      </p>
+                    )}
 
                     {/* Submit button with glow and shimmer */}
                     <button

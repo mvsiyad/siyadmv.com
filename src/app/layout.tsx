@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Fraunces } from "next/font/google";
 import { Analytics } from "@vercel/analytics/react";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 const inter = Inter({
@@ -19,7 +20,7 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://siyadmv.com"),
+  metadataBase: new URL(SITE_URL),
   title: "Mohammed Siyad MV — Full Stack MERN Developer",
   description: "Portfolio of Mohammed Siyad MV, a full stack MERN developer crafting modern, performant web experiences.",
   authors: [{ name: "Mohammed Siyad MV" }],

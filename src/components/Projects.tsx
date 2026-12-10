@@ -75,10 +75,11 @@ function ProjectRow({ p }: { p: (typeof projects)[number] }) {
         <span className="absolute inset-0 -z-20 origin-bottom scale-y-0 bg-primary transition-transform duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] group-hover:origin-top group-hover:scale-y-100" />
 
         {/* Half-covering low-opacity project image on hover */}
-        <div className="absolute right-0 top-0 bottom-0 w-full md:w-1/2 overflow-hidden pointer-events-none -z-10 opacity-0 group-hover:opacity-20 transition-opacity duration-700">
+        <div className="absolute right-0 top-0 bottom-0 hidden md:block md:w-1/2 overflow-hidden pointer-events-none -z-10 opacity-0 group-hover:opacity-20 transition-opacity duration-700">
           <img
             src={p.image}
             alt=""
+            loading="lazy"
             className="w-full h-full object-cover object-left-top translate-x-8 group-hover:translate-x-0 transition-transform duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
             style={{
               maskImage: "linear-gradient(to right, transparent, black 35%)",
@@ -94,7 +95,7 @@ function ProjectRow({ p }: { p: (typeof projects)[number] }) {
           <h3 className="font-display text-3xl md:text-5xl tracking-tight">
             {p.title}
           </h3>
-          <p className="mt-2 hidden text-sm text-foreground/60 group-hover:text-primary-foreground/80 md:block transition-colors duration-500">
+          <p className="mt-2 text-sm text-foreground/75 group-hover:text-primary-foreground/80 transition-colors duration-500">
             {p.desc}
           </p>
         </div>
@@ -121,8 +122,8 @@ function ProjectRow({ p }: { p: (typeof projects)[number] }) {
 
 export default function Projects() {
   return (
-    <section id="work" className="border-t border-border bg-card/40">
-      <div className="mx-auto max-w-7xl px-6 py-32 md:px-10 md:py-40">
+    <section id="work" className="scroll-mt-16 md:scroll-mt-0 border-t border-border bg-card/40">
+      <div className="mx-auto max-w-7xl px-6 py-20 md:px-10 md:py-40">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-primary reveal">02 — Selected work</p>
